@@ -12,6 +12,7 @@ from app.core.database import Base
 from app.models.user import User  # Register model metadata.
 from app.models.incident import Incident, IncidentNote
 from app.models.audit import AuditEvent
+from app.models.station import Station
 
 config = context.config
 if config.config_file_name:

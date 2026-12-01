@@ -49,3 +49,17 @@ export interface IncidentPage {
   items: Incident[];
   total: number;
 }
+
+export interface Station {
+  id: string; code: string; region: string; latitude: number; longitude: number;
+  status: 'Nominal' | 'Maintenance' | 'Offline'; uplink_band: string; threshold: number;
+  active: boolean; created_at: string; updated_at: string;
+}
+
+export interface AuditEvent {
+  id: string; subject_type: string; subject_id: string; action: string;
+  operator_id: string; operator_name: string; previous_value: string | null;
+  new_value: string | null; created_at: string;
+}
+
+export interface Page<T> { items: T[]; total: number }

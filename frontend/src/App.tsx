@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { currentUser, SESSION_KEY } from './api';
 import Login from './Login';
 import Incidents from './Incidents';
 import IncidentDetail from './IncidentDetail';
+import Stations from './Stations';
+import Audit from './Audit';
 import type { Identity, LoginResponse } from './types';
 
 const roles: Record<string, string> = {
@@ -64,6 +66,7 @@ function SessionRoutes() {
             <button className="signout" onClick={signOut}>SIGN OUT ↗</button>
           </header>
           <div className="operator-strip">{user.name} / {roles[user.role] ?? user.role}</div>
+          <nav className="workspace-nav" aria-label="Workspace"><Link to="/workspace">INCIDENT QUEUE</Link><Link to="/workspace/stations">STATIONS</Link><Link to="/workspace/audit">SHIFT AUDIT</Link></nav>
           <Incidents />
         </main>
       ) : <Navigate to="/login" replace />} />
@@ -74,9 +77,21 @@ function SessionRoutes() {
             <button className="signout" onClick={signOut}>SIGN OUT ↗</button>
           </header>
           <div className="operator-strip">{user.name} / {roles[user.role] ?? user.role}</div>
+          <nav className="workspace-nav" aria-label="Workspace"><Link to="/workspace">INCIDENT QUEUE</Link><Link to="/workspace/stations">STATIONS</Link><Link to="/workspace/audit">SHIFT AUDIT</Link></nav>
           <IncidentDetail user={user} />
         </main>
       ) : <Navigate to="/login" replace />} />
+      {['stations', 'audit'].map((page) => <Route key={page} path={`/workspace/${page}`} element={user ? (
+        <main className="workspace">
+          <header className="workspace-header">
+            <div className="brand-mark">SECTORWATCH <span>/ OPS</span></div>
+            <button className="signout" onClick={signOut}>SIGN OUT ↗</button>
+          </header>
+          <div className="operator-strip">{user.name} / {roles[user.role] ?? user.role}</div>
+          <nav className="workspace-nav" aria-label="Workspace"><Link to="/workspace">INCIDENT QUEUE</Link><Link to="/workspace/stations">STATIONS</Link><Link to="/workspace/audit">SHIFT AUDIT</Link></nav>
+          {page === 'stations' ? <Stations user={user} /> : <Audit />}
+        </main>
+      ) : <Navigate to="/login" replace />} />)}
       <Route path="*" element={<Navigate to={user ? '/workspace' : '/login'} replace />} />
     </Routes>
   );

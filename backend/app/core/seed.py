@@ -13,6 +13,7 @@ from app.core.security import hash_password
 from app.models.user import User
 from app.models.incident import Incident, IncidentNote
 from app.models.audit import AuditEvent
+from app.models.station import Station
 
 ROSTER = (
     ("Cmdr. Nadia Okafor", "nadia.okafor@sectorwatch.local", "flight_director"),
@@ -30,6 +31,13 @@ async def seed_database(db: AsyncSession) -> None:
     # Fixed identifiers make seed insertion safe under concurrent startup and prevent
     # previously deleted examples from reappearing on subsequent starts.
     operator = (await db.execute(select(User).where(User.email == "rohan.mehta@sectorwatch.local"))).scalar_one()
+    stations = (
+        ("GS-NORTH-01", "Northern Europe", 69.65, 18.96, "Nominal", "X-band", 5.0),
+        ("GS-WEST-02", "North America West", 35.43, -116.89, "Maintenance", "S-band", 3.0),
+        ("GS-SOUTH-03", "Southern Australia", -35.4, 148.98, "Nominal", "Ka-band", 4.0),
+    )
+    for code, region, latitude, longitude, status, band, threshold in stations:
+        await db.execute(insert(Station).values(id=uuid.uuid4(), code=code, region=region, latitude=latitude, longitude=longitude, status=status, uplink_band=band, threshold=threshold, active=True).on_conflict_do_nothing(index_elements=[Station.code]))
     examples = (
         (4082, "GS-NORTH-01", "RF Downlink", "Critical", "Downlink packet loss above pass limit", "Investigating", 18.2, 5.0, "%", "Receiver noise increased during the morning pass."),
         (4091, "GS-WEST-02", "Tracking Gimbal", "Degraded", "Azimuth tracking lag during acquisition", "Acknowledged", 2.8, 1.0, "deg", "Antenna drive team notified for inspection."),
