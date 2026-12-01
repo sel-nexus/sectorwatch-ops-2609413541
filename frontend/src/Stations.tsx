@@ -63,13 +63,20 @@ export default function Stations({ user }: { user: Identity }) {
         <form className="command-form" onSubmit={register}>
           <h2>Register station</h2>
           <div className="form-grid">
-            <label>Station code<input name="code" required maxLength={80} /></label>
-            <label>Region<input name="region" required maxLength={120} /></label>
-            <label>Latitude<input name="latitude" type="number" required min="-90" max="90" step="any" /></label>
-            <label>Longitude<input name="longitude" type="number" required min="-180" max="180" step="any" /></label>
-            <label>Uplink band<input name="uplink_band" required maxLength={40} /></label>
-            <label>Initial status<select name="status"><option>Nominal</option><option>Maintenance</option><option>Offline</option></select></label>
-            <label>Packet-loss threshold %<input name="threshold" type="number" required min="0" max="100" step="any" /></label>
+            <label>Station code <input name="code" required maxLength={80} /></label>
+            <label>Region <input name="region" required maxLength={120} /></label>
+            <label>Latitude <input name="latitude" type="number" required min="-90" max="90" step="any" /></label>
+            <label>Longitude <input name="longitude" type="number" required min="-180" max="180" step="any" /></label>
+            <label>Uplink band <input name="uplink_band" required maxLength={40} /></label>
+            <label>
+              Initial status
+              <select name="status">
+                <option>Nominal</option>
+                <option>Maintenance</option>
+                <option>Offline</option>
+              </select>
+            </label>
+            <label>Packet-loss threshold % <input name="threshold" type="number" required min="0" max="100" step="any" /></label>
           </div>
           <button disabled={busy}>{busy ? 'REGISTERING…' : 'REGISTER STATION'}</button>
         </form>
@@ -80,7 +87,16 @@ export default function Stations({ user }: { user: Identity }) {
           <div className="table-heading">REGISTERED STATIONS <span>{page.total} RECORDS</span></div>
           <div className="table-scroll">
             <table>
-              <thead><tr><th>Station</th><th>Region / coordinates</th><th>Uplink</th><th>Status</th><th>Threshold</th>{canEdit && <th>Commands</th>}</tr></thead>
+              <thead>
+                <tr>
+                  <th>Station</th>
+                  <th>Region / coordinates</th>
+                  <th>Uplink</th>
+                  <th>Status</th>
+                  <th>Threshold</th>
+                  {canEdit && <th>Commands</th>}
+                </tr>
+              </thead>
               <tbody>
                 {page.items.map((station) => (
                   <tr key={station.id}>
@@ -91,8 +107,18 @@ export default function Stations({ user }: { user: Identity }) {
                     <td>{station.threshold}%</td>
                     {canEdit && <td className="station-actions">
                       {station.active && <form onSubmit={(event) => save(event, station)}>
-                        <label>Status for {station.code}<select name="status" defaultValue={station.status}><option>Nominal</option><option>Maintenance</option><option>Offline</option></select></label>
-                        <label>Threshold for {station.code}<input name="threshold" type="number" min="0" max="100" step="any" required defaultValue={station.threshold} /></label>
+                        <label>
+                          Status for {station.code}
+                          <select name="status" defaultValue={station.status}>
+                            <option>Nominal</option>
+                            <option>Maintenance</option>
+                            <option>Offline</option>
+                          </select>
+                        </label>
+                        <label>
+                          Threshold for {station.code}
+                          <input name="threshold" type="number" min="0" max="100" step="any" required defaultValue={station.threshold} />
+                        </label>
                         <button disabled={busy}>SAVE SETTINGS</button>
                       </form>}
                       {station.active && user.role === 'flight_director' && <button disabled={busy} onClick={() => {

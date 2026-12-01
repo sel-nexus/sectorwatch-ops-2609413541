@@ -72,31 +72,54 @@ export default function Incidents() {
         <form className="command-form" onSubmit={submit}>
           <h2>New anomaly</h2>
           <div className="form-grid">
-            <label>Station code<input name="station_code" required maxLength={80} /></label>
-            <label>Subsystem<select name="subsystem">{subsystems.map((v) => <option key={v}>{v}</option>)}</select></label>
-            <label>Severity<select name="severity">{severities.map((v) => <option key={v}>{v}</option>)}</select></label>
-            <label>Summary<input name="summary" required maxLength={500} /></label>
-            <label>Measured value<input name="measured_value" type="number" step="any" required /></label>
-            <label>Threshold<input name="threshold" type="number" step="any" required /></label>
-            <label>Unit<input name="unit" required maxLength={40} /></label>
-            <label>Pass start<input name="pass_start" type="datetime-local" required /></label>
-            <label>Pass end<input name="pass_end" type="datetime-local" required /></label>
+            <label>Station code <input name="station_code" required maxLength={80} /></label>
+            <label>
+              Subsystem
+              <select name="subsystem">
+                {subsystems.map((v) => <option key={v}>{v}</option>)}
+              </select>
+            </label>
+            <label>
+              Severity
+              <select name="severity">
+                {severities.map((v) => <option key={v}>{v}</option>)}
+              </select>
+            </label>
+            <label>Summary <input name="summary" required maxLength={500} /></label>
+            <label>Measured value <input name="measured_value" type="number" step="any" required /></label>
+            <label>Threshold <input name="threshold" type="number" step="any" required /></label>
+            <label>Unit <input name="unit" required maxLength={40} /></label>
+            <label>Pass start <input name="pass_start" type="datetime-local" required /></label>
+            <label>Pass end <input name="pass_end" type="datetime-local" required /></label>
           </div>
           <button disabled={busy}>{busy ? 'RECORDING…' : 'RECORD INCIDENT'}</button>
         </form>
       )}
       <div className="filter-grid">
-        <label>Search<input value={params.get('search') ?? ''} onChange={(e) => filter('search', e.target.value)} placeholder="Code, station or summary" /></label>
+        <label>
+          Search
+          <input
+            value={params.get('search') ?? ''}
+            onChange={(e) => filter('search', e.target.value)}
+            placeholder="Code, station or summary"
+          />
+        </label>
         {([['severity', 'Severity', severities], ['subsystem', 'Subsystem', subsystems], ['state', 'State', states]] as const).map(([key, label, options]) => (
-          <label key={key}>{label}<select value={params.get(key) ?? ''} onChange={(e) => filter(key, e.target.value)}>
-            <option value="">All</option>
-            {options.map((value) => <option key={value}>{value}</option>)}
-          </select></label>
+          <label key={key}>
+            {label}
+            <select value={params.get(key) ?? ''} onChange={(e) => filter(key, e.target.value)}>
+              <option value="">All</option>
+              {options.map((value) => <option key={value}>{value}</option>)}
+            </select>
+          </label>
         ))}
-        <label>Assigned operator<select value={params.get('owner_id') ?? ''} onChange={(e) => filter('owner_id', e.target.value)}>
-          <option value="">All</option>
-          {roster.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
-        </select></label>
+        <label>
+          Assigned operator
+          <select value={params.get('owner_id') ?? ''} onChange={(e) => filter('owner_id', e.target.value)}>
+            <option value="">All</option>
+            {roster.map((person) => <option key={person.id} value={person.id}>{person.name}</option>)}
+          </select>
+        </label>
       </div>
       {!page && !error && <p role="status">LOADING WATCH QUEUE…</p>}
       {page && (
@@ -104,13 +127,27 @@ export default function Incidents() {
           <div className="table-heading">LIVE RECORDS <span>{page.total} MATCHES</span></div>
           <div className="table-scroll">
             <table>
-              <thead><tr><th>Incident</th><th>Station / subsystem</th><th>Severity</th><th>State</th><th>Owner</th><th>Elapsed</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Incident</th>
+                  <th>Station / subsystem</th>
+                  <th>Severity</th>
+                  <th>State</th>
+                  <th>Owner</th>
+                  <th>Elapsed</th>
+                </tr>
+              </thead>
               <tbody>
                 {page.items.map((incident) => (
                   <tr key={incident.id}>
-                    <td><Link to={`/workspace/incidents/${incident.id}`}>{incident.code}</Link><small>{incident.summary}</small></td>
+                    <td>
+                      <Link to={`/workspace/incidents/${incident.id}`}>{incident.code}</Link>
+                      <small>{incident.summary}</small>
+                    </td>
                     <td>{incident.station_code}<small>{incident.subsystem}</small></td>
-                    <td>{incident.severity}</td><td>{incident.state}</td><td>{incident.owner_name ?? 'Unassigned'}</td>
+                    <td>{incident.severity}</td>
+                    <td>{incident.state}</td>
+                    <td>{incident.owner_name ?? 'Unassigned'}</td>
                     <td>{Math.max(0, Math.floor((Date.now() - Date.parse(incident.created_at)) / 3600000))}h</td>
                   </tr>
                 ))}
@@ -119,8 +156,20 @@ export default function Incidents() {
           </div>
           {page.items.length === 0 && <p className="empty">No incidents match these filters.</p>}
           <div className="pagination">
-            <button disabled={offset === 0} onClick={() => { const next = new URLSearchParams(params); next.set('offset', String(Math.max(0, offset - 50))); setParams(next); }}>PREVIOUS</button>
-            <button disabled={offset + 50 >= page.total} onClick={() => { const next = new URLSearchParams(params); next.set('offset', String(offset + 50)); setParams(next); }}>NEXT</button>
+            <button disabled={offset === 0} onClick={() => {
+              const next = new URLSearchParams(params);
+              next.set('offset', String(Math.max(0, offset - 50)));
+              setParams(next);
+            }}>
+              PREVIOUS
+            </button>
+            <button disabled={offset + 50 >= page.total} onClick={() => {
+              const next = new URLSearchParams(params);
+              next.set('offset', String(offset + 50));
+              setParams(next);
+            }}>
+              NEXT
+            </button>
           </div>
         </>
       )}

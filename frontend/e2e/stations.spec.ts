@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 
 test('engineer registers and updates a station, then the shift audit shows the real changes', async ({ page }) => {
   const errors: string[] = [];
+  const failedRequests: string[] = [];
+  page.on('requestfailed', request => failedRequests.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`));
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('/workspace/stations');
@@ -10,6 +12,7 @@ test('engineer registers and updates a station, then the shift audit shows the r
   await page.getByRole('button', { name: /enter console/i }).click();
   await page.getByRole('link', { name: 'STATIONS' }).click();
   await expect(page.getByRole('heading', { name: /station registry/i })).toBeVisible();
+  await expect(page.getByText(/REGISTERED STATIONS/)).toBeVisible();
   await page.getByRole('button', { name: /register station/i }).click();
   const code = `GS-E2E-${Date.now()}`;
   await page.getByLabel('Station code').fill(code);
@@ -19,19 +22,29 @@ test('engineer registers and updates a station, then the shift audit shows the r
   await page.getByLabel('Uplink band').fill('X-band');
   await page.getByLabel('Packet-loss threshold %').fill('6');
   const createdResponse = page.waitForResponse((response) => response.url().endsWith('/api/v1/stations') && response.request().method() === 'POST');
+  const refresh = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v1/stations' && response.request().method() === 'GET');
   await page.getByRole('button', { name: 'REGISTER STATION', exact: true }).click();
   const created = await createdResponse;
   expect(created.status()).toBe(201);
   const station = await created.json();
   expect(station.code).toBe(code);
+  const refreshed = await refresh;
+  expect(refreshed.status()).toBe(200);
+  const refreshedPage = await refreshed.json();
+  await expect(page.getByText(`${refreshedPage.total} RECORDS`, { exact: true })).toBeVisible();
   // Station pages are sorted; navigate until the newly created record is visible.
-  while (!(await page.getByText(code, { exact: true }).isVisible()) && await page.getByRole('button', { name: 'NEXT' }).isEnabled()) {
+  while (!(await page.getByRole('cell', { name: `${code} ACTIVE`, exact: true }).isVisible()) && await page.getByRole('button', { name: 'NEXT' }).isEnabled()) {
     const listing = page.waitForResponse((response) => response.url().includes('/api/v1/stations?') && response.request().method() === 'GET');
     await page.getByRole('button', { name: 'NEXT' }).click();
-    await listing;
-    await expect(page.getByRole('status')).toHaveCount(0);
+    const result = await listing;
+    expect(result.status()).toBe(200);
+    const nextPage = await result.json();
+    expect(nextPage.items.length).toBeGreaterThan(0);
+    const first = nextPage.items[0];
+    await expect(page.getByRole('cell', { name: `${first.code} ${first.active ? 'ACTIVE' : 'DECOMMISSIONED'}`, exact: true })).toBeVisible();
   }
-  await expect(page.getByText(code, { exact: true })).toBeVisible();
+  await expect(page.getByRole('cell', { name: `${code} ACTIVE`, exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: `DECOMMISSION ${code}` })).toHaveCount(0);
   await page.getByLabel(`Threshold for ${code}`).fill('9');
   await page.getByLabel(`Status for ${code}`).selectOption('Maintenance');
   const updatedResponse = page.waitForResponse((response) => response.url().endsWith(`/api/v1/stations/${station.id}`) && response.request().method() === 'PATCH');
@@ -42,5 +55,112 @@ test('engineer registers and updates a station, then the shift audit shows the r
   await expect(page.getByRole('row').filter({ hasText: code }).filter({ hasText: 'status' })).toContainText('Maintenance');
   await page.reload();
   await expect(page.getByRole('row').filter({ hasText: code }).filter({ hasText: 'threshold' })).toContainText('Tomas Novak');
+  expect(failedRequests).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('untrusted station text from live HTTP is displayed literally and never executes', async ({ page }) => {
+  const errors: string[] = [];
+  const failedRequests: string[] = [];
+  page.on('requestfailed', request => failedRequests.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`));
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/workspace');
+  await page.getByLabel('DEVELOPMENT ROSTER OPTIONAL').selectOption('tomas.novak@sectorwatch.local');
+  await page.getByRole('button', { name: /enter console/i }).click();
+  await page.getByRole('link', { name: 'STATIONS' }).click();
+  await expect(page.getByText(/REGISTERED STATIONS/)).toBeVisible();
+  await page.getByRole('button', { name: '+ REGISTER STATION' }).click();
+  const code = `GS-XSS-${Date.now()}`;
+  const payload = '<img src=x onerror="window.stationExecuted=1">';
+  await page.getByLabel('Station code').fill(code);
+  await page.getByLabel('Region').fill(payload);
+  await page.getByLabel('Latitude').fill('45');
+  await page.getByLabel('Longitude').fill('-110');
+  await page.getByLabel('Uplink band').fill('X-band');
+  await page.getByLabel('Packet-loss threshold %').fill('6');
+  const creation = page.waitForResponse(r => r.url().endsWith('/api/v1/stations') && r.request().method() === 'POST');
+  const refresh = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/stations' && r.request().method() === 'GET');
+  await page.getByRole('button', { name: 'REGISTER STATION', exact: true }).click();
+  const created = await creation;
+  expect(created.status()).toBe(201);
+  expect(await created.json()).toMatchObject({ code, region: payload });
+  const refreshed = await refresh;
+  expect(refreshed.status()).toBe(200);
+  const refreshedPage = await refreshed.json();
+  await expect(page.getByText(`${refreshedPage.total} RECORDS`, { exact: true })).toBeVisible();
+  while (!(await page.getByRole('cell', { name: `${code} ACTIVE`, exact: true }).isVisible()) && await page.getByRole('button', { name: 'NEXT' }).isEnabled()) {
+    const listing = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/stations' && r.request().method() === 'GET');
+    await page.getByRole('button', { name: 'NEXT' }).click();
+    const result = await listing;
+    expect(result.status()).toBe(200);
+    const nextPage = await result.json();
+    expect(nextPage.items.length).toBeGreaterThan(0);
+    const first = nextPage.items[0];
+    await expect(page.getByRole('cell', { name: `${first.code} ${first.active ? 'ACTIVE' : 'DECOMMISSIONED'}`, exact: true })).toBeVisible();
+  }
+  const row = page.getByRole('row').filter({ hasText: code });
+  await expect(row).toContainText(payload);
+  await expect(row.locator('img')).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { stationExecuted?: number }).stationExecuted)).toBeUndefined();
+  await page.reload();
+  await expect(row).toContainText(payload);
+  await expect(row.locator('img')).toHaveCount(0);
+  expect(await page.evaluate(() => (window as unknown as { stationExecuted?: number }).stationExecuted)).toBeUndefined();
+  expect(failedRequests).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('director decommissions a newly registered station and sees the persisted result', async ({ page }) => {
+  const errors: string[] = [];
+  const failedRequests: string[] = [];
+  page.on('requestfailed', request => failedRequests.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`));
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/workspace');
+  await page.getByLabel('DEVELOPMENT ROSTER OPTIONAL').selectOption('nadia.okafor@sectorwatch.local');
+  await page.getByRole('button', { name: /enter console/i }).click();
+  await page.getByRole('link', { name: 'STATIONS' }).click();
+  await expect(page.getByText(/REGISTERED STATIONS/)).toBeVisible();
+  await page.getByRole('button', { name: '+ REGISTER STATION' }).click();
+  const code = `GS-DIR-${Date.now()}`;
+  await page.getByLabel('Station code').fill(code);
+  await page.getByLabel('Region').fill('Test sector');
+  await page.getByLabel('Latitude').fill('45');
+  await page.getByLabel('Longitude').fill('-110');
+  await page.getByLabel('Uplink band').fill('X-band');
+  await page.getByLabel('Packet-loss threshold %').fill('6');
+  const creation = page.waitForResponse(r => r.url().endsWith('/api/v1/stations') && r.request().method() === 'POST');
+  const refreshed = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/stations' && r.request().method() === 'GET');
+  await page.getByRole('button', { name: 'REGISTER STATION', exact: true }).click();
+  const created = await creation;
+  const refreshedResponse = await refreshed;
+  expect(refreshedResponse.status()).toBe(200);
+  expect(created.status()).toBe(201);
+  const station = await created.json();
+  const refreshedPage = await refreshedResponse.json();
+  await expect(page.getByText(`${refreshedPage.total} RECORDS`, { exact: true })).toBeVisible();
+  while (!(await page.getByRole('cell', { name: `${code} ACTIVE`, exact: true }).isVisible()) && await page.getByRole('button', { name: 'NEXT' }).isEnabled()) {
+    const listing = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/stations' && r.request().method() === 'GET');
+    await page.getByRole('button', { name: 'NEXT' }).click();
+    const result = await listing;
+    expect(result.status()).toBe(200);
+    const nextPage = await result.json();
+    expect(nextPage.items.length).toBeGreaterThan(0);
+    const first = nextPage.items[0];
+    await expect(page.getByRole('cell', { name: `${first.code} ${first.active ? 'ACTIVE' : 'DECOMMISSIONED'}`, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole('cell', { name: `${station.code} ACTIVE`, exact: true })).toBeVisible();
+  page.once('dialog', dialog => dialog.accept());
+  const action = page.waitForResponse(r => r.url().endsWith(`/api/v1/stations/${station.id}/decommission`) && r.request().method() === 'POST');
+  await page.getByRole('button', { name: `DECOMMISSION ${code}` }).click();
+  const result = await action;
+  expect(result.status()).toBe(200);
+  expect(await result.json()).toMatchObject({ id: station.id, active: false, status: 'Offline' });
+  await expect(page.getByRole('row').filter({ hasText: code })).toContainText('DECOMMISSIONED');
+  await expect(page.getByRole('row').filter({ hasText: code })).toContainText('Offline');
+  await page.reload();
+  await expect(page.getByRole('row').filter({ hasText: code })).toContainText('DECOMMISSIONED');
+  expect(failedRequests).toEqual([]);
   expect(errors).toEqual([]);
 });

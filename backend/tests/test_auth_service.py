@@ -1,29 +1,40 @@
 """Exercise authentication service behavior independently of HTTP."""
 
-from unittest.mock import AsyncMock, Mock
+import uuid
 
 import pytest
-
 from app.core.security import hash_password
 from app.models.user import User
 from app.services.auth import authenticate
 
 
 @pytest.mark.asyncio
-async def test_authenticate_accepts_normalized_address_and_matching_password():
+async def test_authenticate_accepts_normalized_address_and_matching_password(service_sessions):
     """Return the selected operator when the password matches."""
-    operator = User(email="officer@sectorwatch.local", name="Officer", role="watch_officer", password_hash=hash_password("correct-password"))
-    session = AsyncMock()
-    session.execute.return_value = Mock(scalar_one_or_none=Mock(return_value=operator))
-    assert await authenticate(session, "  OFFICER@sectorwatch.local ", "correct-password") is operator
+    sessions = service_sessions
+    email = f"officer-{uuid.uuid4().hex}@sectorwatch.local"
+    async with sessions() as session:
+        operator = User(email=email, name="Officer", role="watch_officer", password_hash=hash_password("correct-password"))
+        session.add(operator)
+        await session.commit()
+        identifier = operator.id
+    async with sessions() as session:
+        found = await authenticate(session, f"  {email.upper()} ", "correct-password")
+        assert found is not None and found.id == identifier
+        assert (await session.get(User, identifier)).email == email
 
 
 @pytest.mark.asyncio
-async def test_authenticate_rejects_unknown_operator_and_bad_password():
+async def test_authenticate_rejects_unknown_operator_and_bad_password(service_sessions):
     """Reject missing accounts and wrong passwords."""
-    session = AsyncMock()
-    session.execute.return_value = Mock(scalar_one_or_none=Mock(return_value=None))
-    assert await authenticate(session, "missing@sectorwatch.local", "wrong") is None
-    operator = User(email="officer@sectorwatch.local", name="Officer", role="watch_officer", password_hash=hash_password("correct-password"))
-    session.execute.return_value = Mock(scalar_one_or_none=Mock(return_value=operator))
-    assert await authenticate(session, operator.email, "wrong") is None
+    sessions = service_sessions
+    email = f"officer-{uuid.uuid4().hex}@sectorwatch.local"
+    async with sessions() as session:
+        operator = User(email=email, name="Officer", role="watch_officer", password_hash=hash_password("correct-password"))
+        session.add(operator)
+        await session.commit()
+        identifier = operator.id
+    async with sessions() as session:
+        assert await authenticate(session, f"{uuid.uuid4()}@sectorwatch.local", "wrong") is None
+        assert await authenticate(session, email, "wrong") is None
+        assert (await session.get(User, identifier)).email == email

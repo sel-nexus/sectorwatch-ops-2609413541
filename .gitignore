@@ -18,3 +18,9 @@ publish_manifest.yaml
 test_report.yaml
 graphify-out/cache/
 graphify-out/cost.json
+frontend/test-results/
+frontend/playwright-report/
+frontend/visual-preflight-*/
+graphify-out/.graphify_*
+graphify-out/GRAPH_REPORT.md
+graphify-out/graph.html

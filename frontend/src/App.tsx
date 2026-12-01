@@ -66,7 +66,11 @@ function SessionRoutes() {
             <button className="signout" onClick={signOut}>SIGN OUT ↗</button>
           </header>
           <div className="operator-strip">{user.name} / {roles[user.role] ?? user.role}</div>
-          <nav className="workspace-nav" aria-label="Workspace"><Link to="/workspace">INCIDENT QUEUE</Link><Link to="/workspace/stations">STATIONS</Link><Link to="/workspace/audit">SHIFT AUDIT</Link></nav>
+          <nav className="workspace-nav" aria-label="Workspace">
+            <Link to="/workspace">INCIDENT QUEUE</Link>
+            <Link to="/workspace/stations">STATIONS</Link>
+            <Link to="/workspace/audit">SHIFT AUDIT</Link>
+          </nav>
           <Incidents />
         </main>
       ) : <Navigate to="/login" replace />} />
@@ -77,7 +81,11 @@ function SessionRoutes() {
             <button className="signout" onClick={signOut}>SIGN OUT ↗</button>
           </header>
           <div className="operator-strip">{user.name} / {roles[user.role] ?? user.role}</div>
-          <nav className="workspace-nav" aria-label="Workspace"><Link to="/workspace">INCIDENT QUEUE</Link><Link to="/workspace/stations">STATIONS</Link><Link to="/workspace/audit">SHIFT AUDIT</Link></nav>
+          <nav className="workspace-nav" aria-label="Workspace">
+            <Link to="/workspace">INCIDENT QUEUE</Link>
+            <Link to="/workspace/stations">STATIONS</Link>
+            <Link to="/workspace/audit">SHIFT AUDIT</Link>
+          </nav>
           <IncidentDetail user={user} />
         </main>
       ) : <Navigate to="/login" replace />} />
@@ -88,7 +96,11 @@ function SessionRoutes() {
             <button className="signout" onClick={signOut}>SIGN OUT ↗</button>
           </header>
           <div className="operator-strip">{user.name} / {roles[user.role] ?? user.role}</div>
-          <nav className="workspace-nav" aria-label="Workspace"><Link to="/workspace">INCIDENT QUEUE</Link><Link to="/workspace/stations">STATIONS</Link><Link to="/workspace/audit">SHIFT AUDIT</Link></nav>
+          <nav className="workspace-nav" aria-label="Workspace">
+            <Link to="/workspace">INCIDENT QUEUE</Link>
+            <Link to="/workspace/stations">STATIONS</Link>
+            <Link to="/workspace/audit">SHIFT AUDIT</Link>
+          </nav>
           {page === 'stations' ? <Stations user={user} /> : <Audit />}
         </main>
       ) : <Navigate to="/login" replace />} />)}

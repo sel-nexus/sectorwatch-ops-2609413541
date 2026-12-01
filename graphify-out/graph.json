@@ -14,7 +14,7 @@
       "label": "run_migrations_offline()",
       "file_type": "code",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L22",
+      "source_location": "L23",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -24,7 +24,7 @@
       "label": "migrate()",
       "file_type": "code",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L29",
+      "source_location": "L30",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -34,7 +34,7 @@
       "label": "run_online()",
       "file_type": "code",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L36",
+      "source_location": "L37",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -49,27 +49,27 @@
       "community": 1
     },
     {
-      "id": "backend_alembic_env_rationale_23",
+      "id": "backend_alembic_env_rationale_24",
       "label": "Generate SQL without opening a database connection.",
       "file_type": "rationale",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L23",
+      "source_location": "L24",
       "_origin": "ast"
     },
     {
-      "id": "backend_alembic_env_rationale_30",
+      "id": "backend_alembic_env_rationale_31",
       "label": "Apply migrations within Alembic's transaction.",
       "file_type": "rationale",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L30",
+      "source_location": "L31",
       "_origin": "ast"
     },
     {
-      "id": "backend_alembic_env_rationale_37",
+      "id": "backend_alembic_env_rationale_38",
       "label": "Connect asynchronously and run the migration chain.",
       "file_type": "rationale",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L37",
+      "source_location": "L38",
       "_origin": "ast"
     },
     {
@@ -159,6 +159,48 @@
       "file_type": "rationale",
       "source_file": "backend/alembic/versions/0002_incidents.py",
       "source_location": "L72",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_alembic_versions_0003_stations",
+      "label": "0003_stations.py",
+      "file_type": "code",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_alembic_versions_0003_stations_upgrade",
+      "label": "upgrade()",
+      "file_type": "code",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L13",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_alembic_versions_0003_stations_downgrade",
+      "label": "downgrade()",
+      "file_type": "code",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_alembic_versions_0003_stations_rationale_14",
+      "label": "Create station storage and enforce its operational invariants.",
+      "file_type": "rationale",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_alembic_versions_0003_stations_rationale_37",
+      "label": "Remove station storage without deleting independent audit events.",
+      "file_type": "rationale",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L37",
       "_origin": "ast"
     },
     {
@@ -494,7 +536,7 @@
       "label": "seed_database()",
       "file_type": "code",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L24",
+      "source_location": "L25",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -518,11 +560,11 @@
       "community": 0
     },
     {
-      "id": "backend_app_core_seed_rationale_25",
+      "id": "backend_app_core_seed_rationale_26",
       "label": "Insert missing demo identities atomically, preserving existing credentials.",
       "file_type": "rationale",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L25",
+      "source_location": "L26",
       "_origin": "ast"
     },
     {
@@ -539,7 +581,7 @@
       "label": "lifespan()",
       "file_type": "code",
       "source_file": "backend/app/main.py",
-      "source_location": "L20",
+      "source_location": "L22",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -567,7 +609,7 @@
       "label": "health()",
       "file_type": "code",
       "source_file": "backend/app/main.py",
-      "source_location": "L42",
+      "source_location": "L46",
       "_callable": true,
       "_origin": "ast",
       "community": 1
@@ -582,19 +624,19 @@
       "community": 1
     },
     {
-      "id": "backend_app_main_rationale_21",
+      "id": "backend_app_main_rationale_23",
       "label": "Seed only when explicitly enabled; fail startup if seeding fails.",
       "file_type": "rationale",
       "source_file": "backend/app/main.py",
-      "source_location": "L21",
+      "source_location": "L23",
       "_origin": "ast"
     },
     {
-      "id": "backend_app_main_rationale_43",
+      "id": "backend_app_main_rationale_47",
       "label": "Report process liveness without querying a dependency.",
       "file_type": "rationale",
       "source_file": "backend/app/main.py",
-      "source_location": "L43",
+      "source_location": "L47",
       "_origin": "ast"
     },
     {
@@ -702,6 +744,40 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_models_station",
+      "label": "station.py",
+      "file_type": "code",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_models_station_station",
+      "label": "Station",
+      "file_type": "code",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L13",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_models_station_rationale_1",
+      "label": "Persist ground-station configuration and decommission state.",
+      "file_type": "rationale",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_models_station_rationale_14",
+      "label": "Represent a registered station without removing historical identities.",
+      "file_type": "rationale",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_models_user",
       "label": "user.py",
       "file_type": "code",
@@ -738,6 +814,87 @@
       "source_location": "L14",
       "_origin": "ast",
       "community": 0
+    },
+    {
+      "id": "backend_app_routers_audit",
+      "label": "audit.py",
+      "file_type": "code",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_py_get",
+      "label": "get",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_listing",
+      "label": "listing()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_py_asyncsession",
+      "label": "AsyncSession",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_py_depends",
+      "label": "Depends",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_py_query",
+      "label": "Query",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_py_ge",
+      "label": "ge",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_py_le",
+      "label": "le",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_rationale_1",
+      "label": "Expose the shared chronological operational audit trail.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_audit_rationale_20",
+      "label": "Return newest events first, including incident and station changes.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L20",
+      "_origin": "ast"
     },
     {
       "id": "backend_app_routers_auth",
@@ -856,7 +1013,7 @@
       "_origin": "ast"
     },
     {
-      "id": "db",
+      "id": "backend_app_routers_incidents_py_db",
       "label": "DB",
       "file_type": "code",
       "source_file": "",
@@ -864,7 +1021,7 @@
       "_origin": "ast"
     },
     {
-      "id": "operator",
+      "id": "backend_app_routers_incidents_py_operator",
       "label": "Operator",
       "file_type": "code",
       "source_file": "",
@@ -881,7 +1038,7 @@
       "_origin": "ast"
     },
     {
-      "id": "query",
+      "id": "backend_app_routers_incidents_py_query",
       "label": "Query",
       "file_type": "code",
       "source_file": "",
@@ -929,7 +1086,7 @@
       "_origin": "ast"
     },
     {
-      "id": "ge",
+      "id": "backend_app_routers_incidents_py_ge",
       "label": "ge",
       "file_type": "code",
       "source_file": "",
@@ -937,7 +1094,7 @@
       "_origin": "ast"
     },
     {
-      "id": "le",
+      "id": "backend_app_routers_incidents_py_le",
       "label": "le",
       "file_type": "code",
       "source_file": "",
@@ -1113,6 +1270,162 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_app_routers_stations",
+      "label": "stations.py",
+      "file_type": "code",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_py_get",
+      "label": "get",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_listing",
+      "label": "listing()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_py_db",
+      "label": "DB",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_py_operator",
+      "label": "Operator",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_py_query",
+      "label": "Query",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_py_ge",
+      "label": "ge",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_py_le",
+      "label": "le",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_py_post",
+      "label": "post",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_create",
+      "label": "create()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L30",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "patch",
+      "label": "patch",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_update",
+      "label": "update()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_py_uuid",
+      "label": "UUID",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_decommission",
+      "label": "decommission()",
+      "file_type": "code",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_rationale_1",
+      "label": "Expose authenticated and role-restricted station operations.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_rationale_24",
+      "label": "List registered stations for any authenticated operator.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_rationale_31",
+      "label": "Register a station as an engineer or director.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_rationale_37",
+      "label": "Update an active station's threshold or status.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_routers_stations_rationale_44",
+      "label": "Decommission only with director authority and confirmation.",
+      "file_type": "rationale",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L44",
+      "_origin": "ast"
+    },
+    {
       "id": "backend_app_schemas_auth",
       "label": "auth.py",
       "file_type": "code",
@@ -1225,7 +1538,7 @@
       "_origin": "ast"
     },
     {
-      "id": "model_validator",
+      "id": "backend_app_schemas_incident_py_model_validator",
       "label": "model_validator",
       "file_type": "code",
       "source_file": "",
@@ -1407,6 +1720,163 @@
       "file_type": "rationale",
       "source_file": "backend/app/schemas/incident.py",
       "source_location": "L98",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station",
+      "label": "station.py",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_stationcreate",
+      "label": "StationCreate",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L16",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_py_basemodel",
+      "label": "BaseModel",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_stationupdate",
+      "label": "StationUpdate",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L28",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_py_model_validator",
+      "label": "model_validator",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_stationupdate_require_change",
+      "label": ".require_change()",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L35",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_stationout",
+      "label": "StationOut",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L42",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_stationlist",
+      "label": "StationList",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L58",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_auditout",
+      "label": "AuditOut",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L64",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_auditlist",
+      "label": "AuditList",
+      "file_type": "code",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L78",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_rationale_1",
+      "label": "Validate station commands and expose station and audit pages.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_rationale_17",
+      "label": "Require a complete, geographically valid station configuration.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_rationale_29",
+      "label": "Accept at least one non-null operational setting.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_rationale_36",
+      "label": "Reject empty or explicitly null updates.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L36",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_rationale_43",
+      "label": "Expose persisted station settings.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L43",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_rationale_59",
+      "label": "Return a bounded station page.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L59",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_rationale_65",
+      "label": "Expose an attributed operational event.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L65",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_schemas_station_rationale_79",
+      "label": "Return a bounded chronological event page.",
+      "file_type": "rationale",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L79",
       "_origin": "ast"
     },
     {
@@ -1706,6 +2176,140 @@
       "file_type": "rationale",
       "source_file": "backend/app/services/incidents.py",
       "source_location": "L133",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations",
+      "label": "stations.py",
+      "file_type": "code",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_audit",
+      "label": "audit()",
+      "file_type": "code",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L19",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_py_asyncsession",
+      "label": "AsyncSession",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_listing",
+      "label": "listing()",
+      "file_type": "code",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_get_station",
+      "label": "get_station()",
+      "file_type": "code",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L31",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_py_uuid",
+      "label": "UUID",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_create",
+      "label": "create()",
+      "file_type": "code",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_update",
+      "label": "update()",
+      "file_type": "code",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_decommission",
+      "label": "decommission()",
+      "file_type": "code",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L71",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_rationale_1",
+      "label": "Apply station changes and audit events in the same transaction.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_rationale_20",
+      "label": "Stage an attributed event alongside its station change.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_rationale_25",
+      "label": "Return stations in stable code order and their total count.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_rationale_32",
+      "label": "Lock a station for a serialized mutation or report it missing.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_rationale_40",
+      "label": "Register a station and its creation event atomically.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L40",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_rationale_57",
+      "label": "Update active station settings and record only actual changes.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_app_services_stations_rationale_72",
+      "label": "Take a station offline and inactive without deleting its history.",
+      "file_type": "rationale",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L72",
       "_origin": "ast"
     },
     {
@@ -2096,6 +2700,141 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_tests_test_stations",
+      "label": "test_stations.py",
+      "file_type": "code",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_py_fixture",
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_client",
+      "label": "client()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L20",
+      "_py_fixture": "TestClient",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_auth",
+      "label": "auth()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L26",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_station_body",
+      "label": "station_body()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L33",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_test_authorization_validation_and_pagination",
+      "label": "test_authorization_validation_and_pagination()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L38",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_test_station_changes_and_incident_audit_persist",
+      "label": "test_station_changes_and_incident_audit_persist()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L58",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_py_asyncio",
+      "label": "asyncio",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "label": "test_service_commands_against_postgresql()",
+      "file_type": "code",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L101",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_rationale_1",
+      "label": "Exercise station and audit operations against migrated PostgreSQL.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_rationale_21",
+      "label": "Start the app with real PostgreSQL sessions and seed data.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_rationale_27",
+      "label": "Authenticate a seeded operator.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_rationale_34",
+      "label": "Build a unique valid registration.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_rationale_39",
+      "label": "Enforce authenticated reads, role boundaries and validated inputs.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_rationale_59",
+      "label": "Persist updates, director decommission and incident transitions in one audit\u2026",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L59",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_tests_test_stations_rationale_102",
+      "label": "Exercise service changes and rejection without mocking database state.",
+      "file_type": "rationale",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L102",
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_e2e_auth_spec",
       "label": "auth.spec.ts",
       "file_type": "code",
@@ -2109,6 +2848,14 @@
       "label": "incidents.spec.ts",
       "file_type": "code",
       "source_file": "frontend/e2e/incidents.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_stations_spec",
+      "label": "stations.spec.ts",
+      "file_type": "code",
+      "source_file": "frontend/e2e/stations.spec.ts",
       "source_location": "L1",
       "_origin": "ast"
     },
@@ -2565,6 +3312,60 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_src_api_operationsrequest",
+      "label": "operationsRequest()",
+      "file_type": "code",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L54",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_api_getstations",
+      "label": "getStations()",
+      "file_type": "code",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L72",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_api_createstation",
+      "label": "createStation()",
+      "file_type": "code",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L73",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_api_updatestation",
+      "label": "updateStation()",
+      "file_type": "code",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L74",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_api_decommissionstation",
+      "label": "decommissionStation()",
+      "file_type": "code",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L75",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_api_getaudit",
+      "label": "getAudit()",
+      "file_type": "code",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L76",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_app",
       "label": "App.tsx",
       "file_type": "code",
@@ -2578,7 +3379,7 @@
       "label": "roles",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "_origin": "ast",
       "community": 4
     },
@@ -2587,7 +3388,7 @@
       "label": "SessionRoutes()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "_callable": true,
       "_origin": "ast",
       "community": 4
@@ -2597,7 +3398,7 @@
       "label": "authenticated()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L37",
+      "source_location": "L39",
       "_callable": true,
       "_origin": "ast",
       "community": 4
@@ -2607,7 +3408,7 @@
       "label": "signOut()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L43",
+      "source_location": "L45",
       "_callable": true,
       "_origin": "ast",
       "community": 4
@@ -2617,10 +3418,27 @@
       "label": "App()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L86",
+      "source_location": "L101",
       "_callable": true,
       "_origin": "ast",
       "community": 4
+    },
+    {
+      "id": "frontend_src_audit",
+      "label": "Audit.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_audit_audit",
+      "label": "Audit()",
+      "file_type": "code",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
     },
     {
       "id": "frontend_src_incidentdetail",
@@ -2807,6 +3625,74 @@
       "community": 4
     },
     {
+      "id": "frontend_src_stations_test",
+      "label": "Stations.test.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_stations_test_station",
+      "label": "station",
+      "file_type": "code",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_stations_test_engineer",
+      "label": "engineer",
+      "file_type": "code",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_stations",
+      "label": "Stations.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_stations_stations",
+      "label": "Stations()",
+      "file_type": "code",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_stations_stations_run",
+      "label": "run()",
+      "file_type": "code",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L27",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_stations_stations_register",
+      "label": "register()",
+      "file_type": "code",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L39",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_stations_stations_save",
+      "label": "save()",
+      "file_type": "code",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_types",
       "label": "types.ts",
       "file_type": "code",
@@ -2863,6 +3749,36 @@
       "file_type": "code",
       "source_file": "frontend/src/types.ts",
       "source_location": "L48",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_types_station",
+      "label": "Station",
+      "file_type": "code",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L53",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_types_auditevent",
+      "label": "AuditEvent",
+      "file_type": "code",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L59",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_types_page",
+      "label": "Page",
+      "file_type": "code",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L65",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -3079,11 +3995,22 @@
     },
     {
       "source": "backend_alembic_env",
+      "target": "backend_app_models_station",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/alembic/env.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_alembic_env",
       "target": "backend_alembic_env_run_migrations_offline",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3093,7 +4020,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3103,7 +4030,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3115,7 +4042,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/alembic/env.py",
-      "source_location": "L42",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3130,32 +4057,32 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_alembic_env_rationale_23",
+      "source": "backend_alembic_env_rationale_24",
       "target": "backend_alembic_env_run_migrations_offline",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_alembic_env_rationale_30",
+      "source": "backend_alembic_env_rationale_31",
       "target": "backend_alembic_env_migrate",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_alembic_env_rationale_37",
+      "source": "backend_alembic_env_rationale_38",
       "target": "backend_alembic_env_run_online",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3236,6 +4163,46 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/versions/0002_incidents.py",
       "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_alembic_versions_0003_stations",
+      "target": "backend_alembic_versions_0003_stations_upgrade",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_alembic_versions_0003_stations",
+      "target": "backend_alembic_versions_0003_stations_downgrade",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_alembic_versions_0003_stations_rationale_14",
+      "target": "backend_alembic_versions_0003_stations_upgrade",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_alembic_versions_0003_stations_rationale_37",
+      "target": "backend_alembic_versions_0003_stations_downgrade",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/alembic/versions/0003_stations.py",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3722,11 +4689,22 @@
     },
     {
       "source": "backend_app_core_seed",
+      "target": "backend_app_models_station",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/core/seed.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_core_seed",
       "target": "backend_app_core_seed_seed_database",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3737,7 +4715,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3752,12 +4730,12 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_core_seed_rationale_25",
+      "source": "backend_app_core_seed_rationale_26",
       "target": "backend_app_core_seed_seed_database",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3829,11 +4807,33 @@
     },
     {
       "source": "backend_app_main",
+      "target": "backend_app_routers_stations",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_main",
+      "target": "backend_app_routers_audit",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_main",
       "target": "backend_app_main_lifespan",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3844,7 +4844,7 @@
       "context": "parameter_type",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L20",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3854,7 +4854,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L41",
+      "source_location": "L45",
       "weight": 1.0,
       "context": "decorator",
       "_origin": "ast"
@@ -3865,7 +4865,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L42",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -3880,22 +4880,22 @@
       "_origin": "ast"
     },
     {
-      "source": "backend_app_main_rationale_21",
+      "source": "backend_app_main_rationale_23",
       "target": "backend_app_main_lifespan",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "backend_app_main_rationale_43",
+      "source": "backend_app_main_rationale_47",
       "target": "backend_app_main_health",
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/main.py",
-      "source_location": "L43",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4052,6 +5052,57 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_models_station",
+      "target": "backend_app_core_database",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_models_station",
+      "target": "backend_app_models_station_station",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_models_station_station",
+      "target": "backend_app_core_database_base",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_models_station_rationale_1",
+      "target": "backend_app_models_station",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_models_station_rationale_14",
+      "target": "backend_app_models_station_station",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_models_user",
       "target": "backend_app_core_database",
       "relation": "imports_from",
@@ -4099,6 +5150,212 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/models/user.py",
       "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_core_database",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_core_security",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_models_audit",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_models_user",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_schemas_station",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_routers_audit_py_get",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_routers_audit_listing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_routers_audit_py_asyncsession",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_routers_audit_py_depends",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_core_database_get_db",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_models_user_user",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_core_security_get_current_user",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_routers_audit_py_query",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_routers_audit_py_ge",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_routers_audit_py_le",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_schemas_station_auditlist",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_rationale_1",
+      "target": "backend_app_routers_audit",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_rationale_20",
+      "target": "backend_app_routers_audit_listing",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -4439,7 +5696,7 @@
     },
     {
       "source": "backend_app_routers_incidents_roster",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4450,7 +5707,7 @@
     },
     {
       "source": "backend_app_routers_incidents_roster",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4493,7 +5750,7 @@
     },
     {
       "source": "backend_app_routers_incidents_listing",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4504,7 +5761,7 @@
     },
     {
       "source": "backend_app_routers_incidents_listing",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4515,7 +5772,7 @@
     },
     {
       "source": "backend_app_routers_incidents_listing",
-      "target": "query",
+      "target": "backend_app_routers_incidents_py_query",
       "relation": "references",
       "context": "generic_arg",
       "confidence": "EXTRACTED",
@@ -4581,7 +5838,7 @@
     },
     {
       "source": "backend_app_routers_incidents_listing",
-      "target": "ge",
+      "target": "backend_app_routers_incidents_py_ge",
       "relation": "references",
       "context": "generic_arg",
       "confidence": "EXTRACTED",
@@ -4592,7 +5849,7 @@
     },
     {
       "source": "backend_app_routers_incidents_listing",
-      "target": "le",
+      "target": "backend_app_routers_incidents_py_le",
       "relation": "references",
       "context": "generic_arg",
       "confidence": "EXTRACTED",
@@ -4646,7 +5903,7 @@
     },
     {
       "source": "backend_app_routers_incidents_create",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4657,7 +5914,7 @@
     },
     {
       "source": "backend_app_routers_incidents_create",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4700,7 +5957,7 @@
     },
     {
       "source": "backend_app_routers_incidents_detail",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4711,7 +5968,7 @@
     },
     {
       "source": "backend_app_routers_incidents_detail",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4754,7 +6011,7 @@
     },
     {
       "source": "backend_app_routers_incidents_transition",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4765,7 +6022,7 @@
     },
     {
       "source": "backend_app_routers_incidents_transition",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4808,7 +6065,7 @@
     },
     {
       "source": "backend_app_routers_incidents_assignment",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4819,7 +6076,7 @@
     },
     {
       "source": "backend_app_routers_incidents_assignment",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4873,7 +6130,7 @@
     },
     {
       "source": "backend_app_routers_incidents_note",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4884,7 +6141,7 @@
     },
     {
       "source": "backend_app_routers_incidents_note",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4938,7 +6195,7 @@
     },
     {
       "source": "backend_app_routers_incidents_escalation",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -4949,7 +6206,7 @@
     },
     {
       "source": "backend_app_routers_incidents_escalation",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -5003,7 +6260,7 @@
     },
     {
       "source": "backend_app_routers_incidents_delete_incident",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -5014,7 +6271,7 @@
     },
     {
       "source": "backend_app_routers_incidents_delete_incident",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -5068,7 +6325,7 @@
     },
     {
       "source": "backend_app_routers_incidents_purge",
-      "target": "db",
+      "target": "backend_app_routers_incidents_py_db",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -5079,7 +6336,7 @@
     },
     {
       "source": "backend_app_routers_incidents_purge",
-      "target": "operator",
+      "target": "backend_app_routers_incidents_py_operator",
       "relation": "references",
       "context": "parameter_type",
       "confidence": "EXTRACTED",
@@ -5210,6 +6467,448 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_routers_stations_py_uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_core_database",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_core_security",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_models_user",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_schemas_incident",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_schemas_station",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_services_incidents",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_routers_stations_py_get",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_routers_stations_listing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_routers_stations_py_db",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_routers_stations_py_operator",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_routers_stations_py_query",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_routers_stations_py_ge",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_routers_stations_py_le",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_schemas_station_stationlist",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_create",
+      "target": "backend_app_routers_stations_py_post",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_routers_stations_create",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_create",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_create",
+      "target": "backend_app_routers_stations_py_db",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_create",
+      "target": "backend_app_routers_stations_py_operator",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_create",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "patch",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_routers_stations_update",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_routers_stations_py_uuid",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_routers_stations_py_db",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_routers_stations_py_operator",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_routers_stations_py_post",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_routers_stations_decommission",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_routers_stations_py_uuid",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_schemas_incident_confirmation",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_routers_stations_py_db",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_routers_stations_py_operator",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_rationale_1",
+      "target": "backend_app_routers_stations",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_rationale_24",
+      "target": "backend_app_routers_stations_listing",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_rationale_31",
+      "target": "backend_app_routers_stations_create",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_rationale_37",
+      "target": "backend_app_routers_stations_update",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_rationale_44",
+      "target": "backend_app_routers_stations_decommission",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_schemas_auth",
       "target": "backend_app_schemas_auth_loginrequest",
       "relation": "contains",
@@ -5331,7 +7030,7 @@
     },
     {
       "source": "backend_app_schemas_incident_incidentcreate_validate_window",
-      "target": "model_validator",
+      "target": "backend_app_schemas_incident_py_model_validator",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/schemas/incident.py",
@@ -5617,6 +7316,227 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/schemas/incident.py",
       "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_stationcreate",
+      "target": "backend_app_schemas_station_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_stationupdate",
+      "target": "backend_app_schemas_station_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_stationupdate_require_change",
+      "target": "backend_app_schemas_station_py_model_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_stationupdate",
+      "target": "backend_app_schemas_station_stationupdate_require_change",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_stationout",
+      "target": "backend_app_schemas_station_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station",
+      "target": "backend_app_schemas_station_stationlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_stationlist",
+      "target": "backend_app_schemas_station_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station",
+      "target": "backend_app_schemas_station_auditout",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_auditout",
+      "target": "backend_app_schemas_station_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station",
+      "target": "backend_app_schemas_station_auditlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_auditlist",
+      "target": "backend_app_schemas_station_py_basemodel",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_rationale_1",
+      "target": "backend_app_schemas_station",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_rationale_17",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_rationale_29",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_rationale_36",
+      "target": "backend_app_schemas_station_stationupdate_require_change",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_rationale_43",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_rationale_59",
+      "target": "backend_app_schemas_station_stationlist",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_rationale_65",
+      "target": "backend_app_schemas_station_auditout",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_schemas_station_rationale_79",
+      "target": "backend_app_schemas_station_auditlist",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/schemas/station.py",
+      "source_location": "L79",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -6548,6 +8468,477 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_stations_py_uuid",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "fastapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_models_audit",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_models_station",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_models_user",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_schemas_station",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_incidents",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_stations_audit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_audit",
+      "target": "backend_app_services_stations_py_asyncsession",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_audit",
+      "target": "backend_app_models_station_station",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_audit",
+      "target": "backend_app_models_user_user",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_stations_listing",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_listing",
+      "target": "backend_app_services_stations_py_asyncsession",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_listing",
+      "target": "backend_app_models_station_station",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_stations_get_station",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_get_station",
+      "target": "backend_app_services_stations_py_asyncsession",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_get_station",
+      "target": "backend_app_services_stations_py_uuid",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_get_station",
+      "target": "backend_app_models_station_station",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_stations_create",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_services_stations_py_asyncsession",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_models_user_user",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_models_station_station",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_stations_update",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_services_stations_py_asyncsession",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_models_station_station",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_models_user_user",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_models_station_station",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_stations_decommission",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_decommission",
+      "target": "backend_app_services_stations_py_asyncsession",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_decommission",
+      "target": "backend_app_models_station_station",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_decommission",
+      "target": "backend_app_models_user_user",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_decommission",
+      "target": "backend_app_models_station_station",
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_services_stations_audit",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_services_stations_audit",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_decommission",
+      "target": "backend_app_services_stations_audit",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_rationale_1",
+      "target": "backend_app_services_stations",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_rationale_20",
+      "target": "backend_app_services_stations_audit",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_rationale_25",
+      "target": "backend_app_services_stations_listing",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_rationale_32",
+      "target": "backend_app_services_stations_get_station",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_rationale_40",
+      "target": "backend_app_services_stations_create",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_rationale_57",
+      "target": "backend_app_services_stations_update",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_rationale_72",
+      "target": "backend_app_services_stations_decommission",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_auth",
       "target": "backend_app_core_config",
       "relation": "imports_from",
@@ -7151,6 +9542,235 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_stations",
+      "target": "backend_app_core_config",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_app_main",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_client",
+      "target": "backend_tests_test_stations_py_fixture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_tests_test_stations_client",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_tests_test_stations_auth",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_tests_test_stations_station_body",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_tests_test_stations_test_authorization_validation_and_pagination",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_tests_test_stations_test_station_changes_and_incident_audit_persist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_tests_test_stations_py_asyncio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L100",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_authorization_validation_and_pagination",
+      "target": "backend_tests_test_stations_auth",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_authorization_validation_and_pagination",
+      "target": "backend_tests_test_stations_station_body",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_station_changes_and_incident_audit_persist",
+      "target": "backend_tests_test_stations_auth",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_station_changes_and_incident_audit_persist",
+      "target": "backend_tests_test_stations_station_body",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_tests_test_stations_station_body",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L118",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_rationale_1",
+      "target": "backend_tests_test_stations",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_rationale_21",
+      "target": "backend_tests_test_stations_client",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_rationale_27",
+      "target": "backend_tests_test_stations_auth",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_rationale_34",
+      "target": "backend_tests_test_stations_station_body",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_rationale_39",
+      "target": "backend_tests_test_stations_test_authorization_validation_and_pagination",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_rationale_59",
+      "target": "backend_tests_test_stations_test_station_changes_and_incident_audit_persist",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_rationale_102",
+      "target": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_e2e_auth_spec",
       "target": "ref_playwright_test",
       "relation": "imports_from",
@@ -7168,6 +9788,17 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/e2e/incidents.spec.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_stations_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/stations.spec.ts",
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast"
@@ -7591,6 +10222,17 @@
     },
     {
       "source": "frontend_src_api",
+      "target": "frontend_src_types_auditevent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api",
       "target": "frontend_src_types_identity",
       "relation": "imports",
       "context": "import",
@@ -7625,6 +10267,28 @@
     {
       "source": "frontend_src_api",
       "target": "frontend_src_types_loginresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api",
+      "target": "frontend_src_types_page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api",
+      "target": "frontend_src_types_station",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -7724,6 +10388,66 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_api",
+      "target": "frontend_src_api_operationsrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api",
+      "target": "frontend_src_api_getstations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api",
+      "target": "frontend_src_api_createstation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api",
+      "target": "frontend_src_api_updatestation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api",
+      "target": "frontend_src_api_decommissionstation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api",
+      "target": "frontend_src_api_getaudit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_api_getincidents",
       "target": "frontend_src_api_incidentrequest",
       "relation": "calls",
@@ -7775,6 +10499,61 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/api.ts",
       "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api_getstations",
+      "target": "frontend_src_api_operationsrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api_createstation",
+      "target": "frontend_src_api_operationsrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api_updatestation",
+      "target": "frontend_src_api_operationsrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api_decommissionstation",
+      "target": "frontend_src_api_operationsrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_api_getaudit",
+      "target": "frontend_src_api_operationsrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/api.ts",
+      "source_location": "L76",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7868,12 +10647,34 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_types",
+      "target": "frontend_src_stations",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
       "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
+      "target": "frontend_src_audit",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L9",
       "weight": 1.0,
       "type_only": true,
       "_origin": "ast"
@@ -7885,7 +10686,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7896,7 +10697,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7906,7 +10707,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7916,7 +10717,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L16",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7926,7 +10727,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7936,7 +10737,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L43",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7946,7 +10747,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L86",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7957,7 +10758,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L54",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -7968,7 +10769,95 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L87",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit",
+      "target": "frontend_src_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit",
+      "target": "frontend_src_api_getaudit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit",
+      "target": "frontend_src_types_auditevent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit",
+      "target": "frontend_src_types_page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit",
+      "target": "frontend_src_audit_audit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8612,6 +11501,343 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_stations_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "ref_testing_library_user_event",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "ref_testing_library_jest_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_stations",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_audit",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_types_station",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_stations_test_station",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_stations_test_engineer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_api_createstation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_api_decommissionstation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_api_getstations",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_api_updatestation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_types_identity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_types_page",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_types_station",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations",
+      "target": "frontend_src_stations_stations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_stations_stations_run",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_stations_stations_register",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_stations_stations_save",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_stations_stations_save",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_stations_stations_run",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations_register",
+      "target": "frontend_src_stations_stations_run",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations_save",
+      "target": "frontend_src_stations_stations_run",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_types",
       "target": "frontend_src_types_identity",
       "relation": "contains",
@@ -8658,6 +11884,36 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/types.ts",
       "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_types",
+      "target": "frontend_src_types_station",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_types",
+      "target": "frontend_src_types_auditevent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_types",
+      "target": "frontend_src_types_page",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8857,6 +12113,28 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_app",
+      "target": "frontend_src_stations_stations",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
+      "target": "frontend_src_audit_audit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_incidents_test",
       "target": "frontend_src_incidents_incidents",
       "relation": "imports",
@@ -8897,6 +12175,28 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/main.tsx",
       "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_stations_stations",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_test",
+      "target": "frontend_src_audit_audit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.test.tsx",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8963,6 +12263,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
       "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_alembic_env",
+      "target": "backend_app_models_station_station",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/alembic/env.py",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9077,6 +12388,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_core_seed",
+      "target": "backend_app_models_station_station",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/core/seed.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_main",
       "target": "backend_app_core_config_get_settings",
       "relation": "imports",
@@ -9121,6 +12443,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_models_station",
+      "target": "backend_app_core_database_base",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_models_user",
       "target": "backend_app_core_database_base",
       "relation": "imports",
@@ -9128,6 +12461,72 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/models/user.py",
       "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_core_database_get_db",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_core_security_get_current_user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_models_audit_auditevent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_models_user_user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_schemas_station_auditlist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit",
+      "target": "backend_app_schemas_station_auditout",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9352,6 +12751,105 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_core_database_get_db",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_core_security_get_current_user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_models_user_user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_schemas_incident_confirmation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_schemas_station_stationlist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_services_incidents_require_role",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_services_auth",
       "target": "backend_app_core_security_verify_password",
       "relation": "imports",
@@ -9447,6 +12945,72 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/services/incidents.py",
       "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_models_audit_auditevent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_models_station_station",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_models_user_user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations",
+      "target": "backend_app_services_incidents_require_role",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9550,6 +13114,50 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_stations",
+      "target": "backend_app_core_config_get_settings",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_app_models_user_user",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_routers_incidents",
       "target": "backend_app_services_incidents",
       "relation": "imports_from",
@@ -9561,13 +13169,46 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_routers_stations",
+      "target": "backend_app_services_stations",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations",
+      "target": "backend_app_services_stations",
+      "relation": "imports_from",
+      "context": "submodule_import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_app_sessionroutes",
       "target": "frontend_src_api_currentuser",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L29",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_audit_audit",
+      "target": "frontend_src_api_getaudit",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Audit.tsx",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9649,6 +13290,50 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_api_getstations",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_api_createstation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_api_updatestation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations",
+      "target": "frontend_src_api_decommissionstation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_login_loginprops",
       "target": "frontend_src_types_loginresponse",
       "relation": "references",
@@ -9666,7 +13351,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9677,7 +13362,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/alembic/env.py",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9710,7 +13395,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9721,7 +13406,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L42",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9732,7 +13417,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L43",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9766,6 +13451,61 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/app/services/incidents.py",
       "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_audit",
+      "target": "backend_app_models_audit_auditevent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_services_incidents_require_role",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_models_station_station",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_services_incidents_require_role",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_decommission",
+      "target": "backend_app_services_incidents_require_role",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9814,6 +13554,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_stations_auth",
+      "target": "backend_app_core_config_get_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_core_security_get_current_user",
       "target": "backend_app_models_user_user",
       "relation": "uses",
@@ -9831,7 +13582,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -9842,7 +13593,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L40",
+      "source_location": "L48",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -9853,7 +13604,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L42",
+      "source_location": "L50",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -9864,7 +13615,18 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L43",
+      "source_location": "L51",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_core_seed_seed_database",
+      "target": "backend_app_models_station_station",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/core/seed.py",
+      "source_location": "L40",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -9902,6 +13664,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_models_station_station",
+      "target": "backend_app_core_database_base",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/models/station.py",
+      "source_location": "L13",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_models_user_user",
       "target": "backend_app_core_database_base",
       "relation": "uses",
@@ -9909,6 +13682,50 @@
       "confidence_score": 0.95,
       "source_file": "backend/app/models/user.py",
       "source_location": "L13",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_models_audit_auditevent",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_models_user_user",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_schemas_station_auditlist",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L19",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_audit_listing",
+      "target": "backend_app_schemas_station_auditout",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/audit.py",
+      "source_location": "L23",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -10162,6 +13979,94 @@
       "confidence_score": 0.95,
       "source_file": "backend/app/routers/incidents.py",
       "source_location": "L49",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_schemas_incident_confirmation",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_create",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L30",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_schemas_station_stationlist",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L23",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L26",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_create",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L30",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_schemas_station_stationout",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L43",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L36",
       "weight": 0.8,
       "_origin": "ast"
     },
@@ -10496,6 +14401,149 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_services_stations_audit",
+      "target": "backend_app_models_audit_auditevent",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L21",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_audit",
+      "target": "backend_app_models_station_station",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L19",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_listing",
+      "target": "backend_app_models_station_station",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L24",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_get_station",
+      "target": "backend_app_models_station_station",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L31",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_models_station_station",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_models_station_station",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_decommission",
+      "target": "backend_app_models_station_station",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L71",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_audit",
+      "target": "backend_app_models_user_user",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L19",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_models_user_user",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_models_user_user",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_decommission",
+      "target": "backend_app_models_user_user",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L71",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_create",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L39",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_services_stations_update",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/app/services/stations.py",
+      "source_location": "L56",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_tests_test_auth_service_test_authenticate_accepts_normalized_address_and_matching_password",
       "target": "backend_app_models_user_user",
       "relation": "uses",
@@ -10518,6 +14566,39 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_app_models_user_user",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L115",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_app_schemas_station_stationcreate",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L118",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_app_schemas_station_stationupdate",
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L123",
+      "weight": 0.8,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_core_seed_seed_database",
       "target": "backend_app_core_security_hash_password",
       "relation": "indirect_call",
@@ -10525,7 +14606,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/app/core/seed.py",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10537,7 +14618,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/main.py",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10549,7 +14630,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/app/main.py",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10574,6 +14655,30 @@
       "confidence_score": 1.0,
       "source_file": "backend/app/routers/auth.py",
       "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_services_incidents_require_role",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_services_incidents_require_role",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10698,6 +14803,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_app_core_config_get_settings",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_app_sessionroutes",
       "target": "frontend_src_login_login",
       "relation": "calls",
@@ -10705,7 +14822,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L59",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10717,7 +14834,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L67",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10729,7 +14846,31 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L77",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_sessionroutes",
+      "target": "frontend_src_stations_stations",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_sessionroutes",
+      "target": "frontend_src_audit_audit",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10766,6 +14907,30 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/Login.tsx",
       "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations_register",
+      "target": "frontend_src_api_createstation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_stations_stations_save",
+      "target": "frontend_src_api_updatestation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/Stations.tsx",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11094,6 +15259,78 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_app_routers_stations_listing",
+      "target": "backend_app_services_stations_listing",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_create",
+      "target": "backend_app_services_stations_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_services_stations_update",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_update",
+      "target": "backend_app_services_stations_get_station",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_services_stations_decommission",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_app_routers_stations_decommission",
+      "target": "backend_app_services_stations_get_station",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/app/routers/stations.py",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_app_services_incidents_audit",
       "target": "backend_app_models_incident_incident_code",
       "relation": "references",
@@ -11102,6 +15339,54 @@
       "confidence_score": 0.85,
       "source_file": "backend/app/services/incidents.py",
       "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_app_services_stations_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_app_services_stations_update",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_app_services_stations_decommission",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_tests_test_stations_test_service_commands_against_postgresql",
+      "target": "backend_app_services_stations_get_station",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/tests/test_stations.py",
+      "source_location": "L134",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -11116,8 +15401,8 @@
       "source_file": "backend/app/core/security.py",
       "source_location": "L40",
       "weight": 1.0,
-      "_src": "backend_app_core_security_get_current_user",
-      "_tgt": "backend_app_core_database_get_db"
+      "_src": "backend_app_core_database_get_db",
+      "_tgt": "backend_app_core_security_get_current_user"
     },
     {
       "source": "backend_app_core_database_get_db",
@@ -11130,8 +15415,8 @@
       "source_file": "backend/app/routers/auth.py",
       "source_location": "L18",
       "weight": 1.0,
-      "_src": "backend_app_routers_auth_login",
-      "_tgt": "backend_app_core_database_get_db"
+      "_src": "backend_app_core_database_get_db",
+      "_tgt": "backend_app_routers_auth_login"
     },
     {
       "source": "backend_app_core_security_get_current_user",
@@ -11144,15 +15429,445 @@
       "source_file": "backend/app/routers/auth.py",
       "source_location": "L27",
       "weight": 1.0,
+      "_src": "backend_app_core_security_get_current_user",
+      "_tgt": "backend_app_routers_auth_me"
+    },
+    {
+      "source": "backend_app_main_py_get",
+      "target": "backend_app_main_health",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/main.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_main_health",
+      "_tgt": "backend_app_main_py_get"
+    },
+    {
+      "source": "backend_app_models_incident_incident_code",
+      "target": "backend_app_services_incidents_audit",
+      "relation": "references",
+      "context": "property_read",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_audit",
+      "_tgt": "backend_app_models_incident_incident_code"
+    },
+    {
+      "source": "backend_app_routers_auth_py_post",
+      "target": "backend_app_routers_auth_login",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/auth.py",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_auth_login",
+      "_tgt": "backend_app_routers_auth_py_post"
+    },
+    {
+      "source": "backend_app_routers_auth_py_depends",
+      "target": "backend_app_routers_auth_me",
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/auth.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast",
       "_src": "backend_app_routers_auth_me",
-      "_tgt": "backend_app_core_security_get_current_user"
+      "_tgt": "backend_app_routers_auth_py_depends"
+    },
+    {
+      "source": "backend_app_routers_auth_py_get",
+      "target": "backend_app_routers_auth_me",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/auth.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_auth_me",
+      "_tgt": "backend_app_routers_auth_py_get"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_get",
+      "target": "backend_app_routers_incidents_detail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_detail",
+      "_tgt": "backend_app_routers_incidents_py_get"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_get",
+      "target": "backend_app_routers_incidents_listing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_listing",
+      "_tgt": "backend_app_routers_incidents_py_get"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_get",
+      "target": "backend_app_routers_incidents_roster",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_roster",
+      "_tgt": "backend_app_routers_incidents_py_get"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_post",
+      "target": "backend_app_routers_incidents_assignment",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_assignment",
+      "_tgt": "backend_app_routers_incidents_py_post"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_post",
+      "target": "backend_app_routers_incidents_create",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_create",
+      "_tgt": "backend_app_routers_incidents_py_post"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_post",
+      "target": "backend_app_routers_incidents_delete_incident",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_delete_incident",
+      "_tgt": "backend_app_routers_incidents_py_post"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_post",
+      "target": "backend_app_routers_incidents_escalation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_escalation",
+      "_tgt": "backend_app_routers_incidents_py_post"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_post",
+      "target": "backend_app_routers_incidents_note",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L65",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_note",
+      "_tgt": "backend_app_routers_incidents_py_post"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_post",
+      "target": "backend_app_routers_incidents_purge",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L91",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_purge",
+      "_tgt": "backend_app_routers_incidents_py_post"
+    },
+    {
+      "source": "backend_app_routers_incidents_py_post",
+      "target": "backend_app_routers_incidents_transition",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/routers/incidents.py",
+      "source_location": "L48",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_app_routers_incidents_transition",
+      "_tgt": "backend_app_routers_incidents_py_post"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_add_note",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_add_note",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_assign",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_assign",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_create_incident",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_create_incident",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_escalate",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_escalate",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_get_incident",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_get_incident",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_list_incidents",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_list_incidents",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_purge",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_purge",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_serialize",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_serialize",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_soft_delete",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_soft_delete",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_asyncsession",
+      "target": "backend_app_services_incidents_transition",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_transition",
+      "_tgt": "backend_app_services_incidents_py_asyncsession"
+    },
+    {
+      "source": "backend_app_services_incidents_py_uuid",
+      "target": "backend_app_services_incidents_assign",
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/app/services/incidents.py",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast",
+      "_src": "backend_app_services_incidents_assign",
+      "_tgt": "backend_app_services_incidents_py_uuid"
+    },
+    {
+      "source": "backend_tests_test_auth_py_fixture",
+      "target": "backend_tests_test_auth_client",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_auth.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_auth_client",
+      "_tgt": "backend_tests_test_auth_py_fixture"
+    },
+    {
+      "source": "parametrize",
+      "target": "backend_tests_test_auth_test_roster_login_and_identity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_auth.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_auth_test_roster_login_and_identity",
+      "_tgt": "parametrize"
+    },
+    {
+      "source": "backend_tests_test_auth_service_py_asyncio",
+      "target": "backend_tests_test_auth_service_test_authenticate_accepts_normalized_address_and_matching_password",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_auth_service.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_auth_service_test_authenticate_accepts_normalized_address_and_matching_password",
+      "_tgt": "backend_tests_test_auth_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_auth_service_py_asyncio",
+      "target": "backend_tests_test_auth_service_test_authenticate_rejects_unknown_operator_and_bad_password",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_auth_service.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_auth_service_test_authenticate_rejects_unknown_operator_and_bad_password",
+      "_tgt": "backend_tests_test_auth_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_incidents_py_fixture",
+      "target": "backend_tests_test_incidents_client",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_incidents.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_incidents_client",
+      "_tgt": "backend_tests_test_incidents_py_fixture"
+    },
+    {
+      "source": "backend_tests_test_incidents_service_py_asyncio",
+      "target": "backend_tests_test_incidents_service_test_assignment_role_and_missing_operator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_incidents_service.py",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_incidents_service_test_assignment_role_and_missing_operator",
+      "_tgt": "backend_tests_test_incidents_service_py_asyncio"
+    },
+    {
+      "source": "backend_tests_test_incidents_service_py_asyncio",
+      "target": "backend_tests_test_incidents_service_test_transition_writes_state_and_audit_or_rejects_skip",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/tests/test_incidents_service.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "decorator",
+      "_origin": "ast",
+      "_src": "backend_tests_test_incidents_service_test_transition_writes_state_and_audit_or_rejects_skip",
+      "_tgt": "backend_tests_test_incidents_service_py_asyncio"
     }
   ],
   "metadata": {
-    "built_at": "2026-12-01T13:44:18.595071+00:00",
+    "built_at": "2026-12-01T13:51:09.116000+00:00",
     "version": "graph_update-v1",
     "codebase_root": "C:\\artifacts-v2\\T011GSU2iRpR9000101122609413541\\developer",
     "force": true,
-    "files_scanned": 38
+    "files_scanned": 49
   }
 }

@@ -36,10 +36,14 @@ export default function Login({ onAuthenticated }: LoginProps) {
   return (
     <main className="login-layout">
       <section className="identity-panel" aria-labelledby="brand-title">
-        <div className="brand-mark"><span className="brand-symbol" aria-hidden="true">✳</span> SECTORWATCH <span> / OPS</span></div>
+        <div className="brand-mark">
+          <span className="brand-symbol" aria-hidden="true">✳</span> SECTORWATCH <span> / OPS</span>
+        </div>
         <div className="identity-content">
           <p className="eyebrow">GROUND SYSTEMS / OPERATIONS CONSOLE</p>
-          <h1 id="brand-title">KEEP THE<br /><em>WATCH.</em></h1>
+          <h1 id="brand-title">KEEP THE<br />
+            <em>WATCH.</em>
+          </h1>
           <p className="intro">A shared command surface for the people keeping ground operations in view.</p>
           <div className="plate">
             <span>SECURE ACCESS REQUIRED</span>
@@ -49,7 +53,10 @@ export default function Login({ onAuthenticated }: LoginProps) {
         <p className="panel-footer">SECTORWATCH OPS <span>•</span> INTERNAL OPERATIONS</p>
       </section>
       <section className="access-panel" aria-labelledby="login-title">
-        <div className="access-top"><span>ACCESS CONTROL</span><span>01 / 01</span></div>
+        <div className="access-top">
+          <span>ACCESS CONTROL</span>
+          <span>01 / 01</span>
+        </div>
         <div className="form-wrap">
           <p className="eyebrow signal">// OPERATOR AUTHENTICATION</p>
           <h2 id="login-title">Sign in to<br />your watch.</h2>
@@ -64,19 +71,36 @@ export default function Login({ onAuthenticated }: LoginProps) {
               }
             }}>
               <option value="">Select a demo operator</option>
-              {roster.map((person) => <option key={person.email} value={person.email}>{person.name} — {person.role} — {person.email}</option>)}
+              {roster.map((person) => (
+                <option key={person.email} value={person.email}>
+                  {person.name} — {person.role} — {person.email}
+                </option>
+              ))}
             </select>
             <p className="hint">Demo credentials are for local development only.</p>
             <label htmlFor="email">OPERATOR EMAIL</label>
-            <input id="email" type="email" autoComplete="username" required aria-required="true" aria-invalid={Boolean(error)} aria-describedby={error ? 'login-error' : undefined} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@sectorwatch.local" />
+            <input
+              id="email" type="email" autoComplete="username" required aria-required="true"
+              aria-invalid={Boolean(error)} aria-describedby={error ? 'login-error' : undefined}
+              value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@sectorwatch.local"
+            />
             <label htmlFor="password">PASSWORD</label>
-            <input id="password" type="password" autoComplete="current-password" required aria-required="true" aria-invalid={Boolean(error)} aria-describedby={error ? 'login-error' : undefined} value={password} onChange={(event) => setPassword(event.target.value)} />
+            <input
+              id="password" type="password" autoComplete="current-password" required aria-required="true"
+              aria-invalid={Boolean(error)} aria-describedby={error ? 'login-error' : undefined}
+              value={password} onChange={(event) => setPassword(event.target.value)}
+            />
             {error && <p id="login-error" className="error" role="alert">{error}</p>}
-            <button type="submit" disabled={loading}>{loading ? 'VERIFYING…' : 'ENTER CONSOLE'} <span aria-hidden="true">↗</span></button>
+            <button type="submit" disabled={loading}>
+              {loading ? 'VERIFYING…' : 'ENTER CONSOLE'} <span aria-hidden="true">↗</span>
+            </button>
           </form>
           <p className="access-note">AUTHORIZED PERSONNEL ONLY <span> / </span> SESSION IS TIME-LIMITED</p>
         </div>
-        <div className="access-bottom"><span>GROUND SEGMENT</span><span>SECTORWATCH / 01</span></div>
+        <div className="access-bottom">
+          <span>GROUND SEGMENT</span>
+          <span>SECTORWATCH / 01</span>
+        </div>
       </section>
     </main>
   );
