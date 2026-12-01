@@ -1,4 +1,4 @@
-import type { Identity, LoginResponse } from './types';
+import type { Identity, Incident, IncidentPage, LoginResponse } from './types';
 
 const base = import.meta.env.VITE_API_BASE_URL ?? '/api/v1';
 export const SESSION_KEY = 'sectorwatch.token';
@@ -24,3 +24,28 @@ export async function currentUser(token: string): Promise<Identity> {
   if (!response.ok) throw new Error('Unable to verify session. Please try again.');
   return response.json() as Promise<Identity>;
 }
+
+/** Call an authenticated incident endpoint and surface API failures. */
+async function incidentRequest<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  const response = await fetch(`${base}/incidents${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${sessionStorage.getItem(SESSION_KEY) ?? ''}`, 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  if (response.status === 401) {
+    sessionStorage.removeItem(SESSION_KEY);
+    window.location.assign('/login');
+    throw new Error('Session expired. Sign in again.');
+  }
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null) as { detail?: unknown } | null;
+    throw new Error(typeof payload?.detail === 'string' ? payload.detail : 'Request failed. Check your input and try again.');
+  }
+  return response.json() as Promise<T>;
+}
+
+export const getIncidents = (query: string) => incidentRequest<IncidentPage>(query ? `?${query}` : '');
+export const getRoster = () => incidentRequest<Identity[]>('/roster');
+export const getIncident = (id: string) => incidentRequest<Incident>(`/${id}`);
+export const createIncident = (body: unknown) => incidentRequest<Incident>('', 'POST', body);
+export const incidentAction = (id: string, action: string, body: unknown) => incidentRequest<Incident>(`/${id}/${action}`, 'POST', body);

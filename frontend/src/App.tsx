@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { currentUser, SESSION_KEY } from './api';
 import Login from './Login';
+import Incidents from './Incidents';
+import IncidentDetail from './IncidentDetail';
 import type { Identity, LoginResponse } from './types';
 
 const roles: Record<string, string> = {
@@ -61,17 +63,18 @@ function SessionRoutes() {
             <div className="brand-mark">SECTORWATCH <span>/ OPS</span></div>
             <button className="signout" onClick={signOut}>SIGN OUT ↗</button>
           </header>
-          <div className="workspace-body">
-            <p className="eyebrow signal">// OPERATOR SESSION / ACTIVE</p>
-            <h1>Watch<br /><em>authenticated.</em></h1>
-            <p className="intro">Your identity has been verified for the ground operations console.</p>
-            <div className="operator-card">
-              <div><span className="card-label">OPERATOR</span><strong>{user.name}</strong></div>
-              <div><span className="card-label">WATCH ROLE</span><strong>{roles[user.role] ?? user.role}</strong></div>
-              <div><span className="card-label">IDENTITY</span><strong>{user.email}</strong></div>
-            </div>
-            <p className="workspace-note">Incident command and station controls are not included in this authentication slice.</p>
-          </div>
+          <div className="operator-strip">{user.name} / {roles[user.role] ?? user.role}</div>
+          <Incidents />
+        </main>
+      ) : <Navigate to="/login" replace />} />
+      <Route path="/workspace/incidents/:incidentId" element={user ? (
+        <main className="workspace">
+          <header className="workspace-header">
+            <div className="brand-mark">SECTORWATCH <span>/ OPS</span></div>
+            <button className="signout" onClick={signOut}>SIGN OUT ↗</button>
+          </header>
+          <div className="operator-strip">{user.name} / {roles[user.role] ?? user.role}</div>
+          <IncidentDetail user={user} />
         </main>
       ) : <Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to={user ? '/workspace' : '/login'} replace />} />

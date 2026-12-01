@@ -12,3 +12,40 @@ export interface LoginResponse {
   token_type: string;
   user: Identity;
 }
+
+/** Persisted incident snapshot and chronological notes. */
+export interface Incident {
+  id: number;
+  code: string;
+  station_code: string;
+  subsystem: string;
+  severity: string;
+  summary: string;
+  state: string;
+  owner_id: string | null;
+  owner_name: string | null;
+  escalation: string;
+  measured_value: number;
+  threshold: number;
+  unit: string;
+  pass_start: string;
+  pass_end: string;
+  resolution: string | null;
+  deleted: boolean;
+  created_at: string;
+  updated_at: string;
+  notes: IncidentNote[];
+}
+
+export interface IncidentNote {
+  id: string;
+  operator_id: string;
+  operator_name: string;
+  text: string;
+  created_at: string;
+}
+
+export interface IncidentPage {
+  items: Incident[];
+  total: number;
+}

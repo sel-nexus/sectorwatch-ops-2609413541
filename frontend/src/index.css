@@ -66,6 +66,44 @@ button:disabled { opacity: .6; cursor: wait; }
 .workspace-note { color: var(--foreground-muted); font-size: 12px; line-height: 1.6; margin-top: 26px; }
 .session-status { padding: 48px; }
 .session-status button { padding: 0 20px; margin: 10px; }
+.operator-strip { padding: 12px 40px; border-bottom: 1px solid var(--border); color: var(--foreground-muted); font-size: 12px; }
+.console { max-width: 1500px; padding: 42px 40px 80px; margin: auto; }
+.console-title { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.console h1 { font-size: clamp(46px, 6vw, 80px); margin: 18px 0; }
+.console h1 span { color: var(--signal); }
+.console h2 { font-size: 30px; letter-spacing: -.03em; }
+.console a { color: var(--signal); }
+.console button { padding: 0 16px; }
+.muted, .empty { color: var(--foreground-muted); }
+.filter-grid, .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.filter-grid { border-top: 1px solid var(--border); margin-top: 36px; padding-bottom: 25px; }
+.filter-grid label, .form-grid label { margin: 16px 0 0; }
+.console label input, .console label select, .console label textarea { margin-top: 10px; }
+textarea { font: inherit; width: 100%; min-height: 100px; padding: 12px; color: var(--foreground); background: var(--surface); border: 1px solid var(--border); resize: vertical; }
+.command-form { border: 1px solid var(--border); padding: 24px; }
+.command-form button, .commands form button, .detail-columns form button { max-width: 100%; }
+.table-heading { display: flex; justify-content: space-between; border: 1px solid var(--border); padding: 16px; font-size: 12px; color: var(--signal); }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 850px; font-size: 13px; }
+th, td { text-align: left; border-bottom: 1px solid var(--border); padding: 16px 12px; vertical-align: top; }
+th { color: var(--foreground-muted); font-size: 11px; text-transform: uppercase; }
+td small { display: block; color: var(--foreground-muted); margin-top: 8px; max-width: 300px; line-height: 1.4; }
+.pagination { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.pagination button { min-height: 40px; }
+.detail-summary { font-size: 20px; }
+.snapshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); border: 1px solid var(--border); }
+.snapshot-grid div { padding: 20px; border: 1px solid var(--border); }
+.snapshot-grid span, .notes span { display: block; color: var(--foreground-muted); font-size: 11px; letter-spacing: .08em; }
+.snapshot-grid strong { display: block; margin-top: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.detail-columns { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; margin-top: 48px; }
+.notes { list-style: none; padding: 0; }
+.notes li { border-top: 1px solid var(--border); padding: 16px 0; }
+.notes p { line-height: 1.5; margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.commands form { margin-top: 20px; }
+.exceptional { margin-top: 32px; border-top: 1px solid var(--border); padding-top: 20px; }
+.exceptional button { display: block; margin: 10px 0; background: transparent; color: var(--signal); }
+.exceptional button:hover { background: var(--signal); color: var(--background); }
+@media (max-width: 800px) { .console { padding: 30px 20px 60px; } .operator-strip { padding: 12px 20px; } .console-title { align-items: start; flex-direction: column; } .detail-columns { grid-template-columns: 1fr; gap: 30px; } }
 @media (max-width: 800px) {
   .login-layout { grid-template-columns: 1fr; }
   .identity-panel, .access-panel { padding: 24px; }

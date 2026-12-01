@@ -11,6 +11,7 @@ from app.core.config import get_settings
 from app.core.database import SessionLocal, engine
 from app.core.seed import seed_database
 from app.routers.auth import router as auth_router
+from app.routers.incidents import router as incidents_router
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +35,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="SectorWatch Ops API", version="0.1.0", description="Ground-station operations authentication", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().origins, allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.include_router(auth_router)
+app.include_router(incidents_router)
 
 
 @app.get("/api/health", tags=["health"], summary="Check service liveness")

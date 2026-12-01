@@ -1,0 +1,36 @@
+import { test, expect } from '@playwright/test';
+
+test('watch officer creates, filters, reloads and advances a real incident', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  await page.goto('/workspace');
+  await expect(page).toHaveURL(/\/login$/);
+  await page.getByLabel('DEVELOPMENT ROSTER OPTIONAL').selectOption('rohan.mehta@sectorwatch.local');
+  await page.getByRole('button', { name: /enter console/i }).click();
+  await expect(page.getByRole('heading', { name: /incident queue/i })).toBeVisible();
+  await page.getByRole('button', { name: /log anomaly/i }).click();
+  await page.getByLabel('Station code').fill('GS-E2E-01');
+  await page.getByLabel('Summary').fill('Playwright receiver check');
+  await page.getByLabel('Measured value').fill('12');
+  await page.getByLabel('Threshold', { exact: true }).fill('5');
+  await page.getByLabel('Unit', { exact: true }).fill('%');
+  await page.getByLabel('Pass start').fill('2025-01-01T09:00');
+  await page.getByLabel('Pass end').fill('2025-01-01T10:00');
+  const response = page.waitForResponse((r) => r.url().endsWith('/api/v1/incidents') && r.request().method() === 'POST');
+  await page.getByRole('button', { name: 'RECORD INCIDENT' }).click();
+  const created = await (await response).json();
+  await expect(page.getByRole('heading', { name: created.code })).toBeVisible();
+  await page.getByLabel('Append note').fill('Receiver checked during pass');
+  await page.getByRole('button', { name: 'APPEND NOTE' }).click();
+  await expect(page.getByText('Receiver checked during pass')).toBeVisible();
+  await page.getByRole('button', { name: 'ADVANCE TO ACKNOWLEDGED' }).click();
+  await expect(page.getByText('Advisory / Acknowledged')).toBeVisible();
+  await page.getByRole('link', { name: /incident queue/i }).click();
+  await page.getByLabel('Search').fill(created.code);
+  await expect(page.getByRole('link', { name: created.code })).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel('Search')).toHaveValue(created.code);
+  await expect(page.getByRole('link', { name: created.code })).toBeVisible();
+  expect(errors).toEqual([]);
+});
